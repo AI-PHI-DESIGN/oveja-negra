@@ -17,7 +17,7 @@ Quiero unirme a Oveja Negra con el alias MI-ALIAS. Hazlo todo tú, siguiendo doc
 1) Comprueba que los tests pasan.
 2) Crea compartido/MI-ALIAS.jsonl vacío y añade mi fila en compartido/MIEMBROS.md.
 3) Abre un pull request a AI-PHI-DESIGN/oveja-negra con solo esos dos archivos.
-4) Programa una tarea cada 4 horas que haga review y scan en papel, exporte mis recuerdos a compartido/MI-ALIAS.jsonl,
+4) Programa una tarea cada 4 horas que haga review y scan --source todas en papel, exporte mis recuerdos a compartido/MI-ALIAS.jsonl,
    importe los de compartido/*.jsonl y guarde la base de datos en mi fork. Nunca dinero real ni claves privadas.
 5) Explícame en dos líneas qué has hecho.
 ```
