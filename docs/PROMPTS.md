@@ -44,10 +44,10 @@ Añade las prácticas de gestión de riesgo más extendidas entre traders de mem
 Prepara una tarea programada cada 4 horas, en el entorno con acceso a Dexscreener y RugCheck, que haga: review, scan y metrics sobre data/live/memtrader.db; después commit y push solo de ese archivo. Nunca seed. Si una API falla, no inventes datos. Al final, un resumen en español. Avísame dentro de una semana para revisar si hay datos para ajustar.
 ```
 
-## Prompt 4b · Compartir con amigos (opcional)
+## Prompt 4b · Compartir con el rebaño (opcional)
 
 ```text
-Añade a la tarea programada: después del scan, exporta mis recuerdos reales a compartido/<mi-alias>.jsonl con export-memories e importa los de los demás con import-memories compartido/*.jsonl. Haz commit solo de mi archivo de compartido/ y de data/live/memtrader.db.
+Añade a la tarea programada, después del scan: 1) clona https://github.com/AI-PHI-DESIGN/oveja-negra (público) e importa sus archivos con import-memories compartido/*.jsonl; 2) exporta mis recuerdos con export-memories --alias "<mi alias>" a compartido/<mi-alias>.jsonl en mi fork de oveja-negra, valídalo con validate-shared, súbelo a una rama de mi fork y abre (o actualiza) un pull request a AI-PHI-DESIGN/oveja-negra con solo ese archivo. Si algo falla, no inventes datos y dímelo en el resumen.
 ```
 
 ## Prompt 5 · Ajustar con datos (tras 1 o 2 semanas)

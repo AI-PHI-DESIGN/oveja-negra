@@ -194,6 +194,28 @@ def cmd_import_shared(agent, store, args) -> None:
         print(f"{f}: {import_memories(store, f).render()}")
 
 
+def cmd_validate_shared(agent, store, args) -> None:
+    """Comprueba archivos de compartido/ sin tocar tu memoria (BD temporal en memoria)."""
+    import re
+    from .embedding import HashingEmbedder
+    from .memory import SQLiteMemoryStore, connect
+    from .sharing import import_memories
+    bad = 0
+    for f in args.files:
+        name = Path(f).name
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*\.jsonl", name):
+            print(f"{f}: nombre inválido (usa minúsculas y guiones, p. ej. oveja-gris.jsonl)")
+            bad += 1
+            continue
+        rep = import_memories(SQLiteMemoryStore(connect(":memory:"), HashingEmbedder()), f)
+        print(f"{f}: {rep.added} válidos, {rep.duplicates} duplicados, {rep.invalid} inválidos, "
+              f"{rep.synthetic} sintéticos")
+        bad += rep.invalid + rep.synthetic
+    if bad:
+        raise SystemExit(f"Hay {bad} problemas: no aceptes este archivo hasta corregirlo.")
+    print("Todo correcto.")
+
+
 def cmd_demo(cfg: Config, args) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         agent, store = build(cfg, str(Path(tmp) / "demo.db"))
@@ -251,6 +273,8 @@ def main(argv: list[str] | None = None) -> int:
     ex.add_argument("--alias", default="", help="alias opcional para identificar quién aporta")
     im = sub.add_parser("import-memories", help="importar recuerdos compartidos por otros")
     im.add_argument("files", nargs="+")
+    vs = sub.add_parser("validate-shared", help="validar archivos de compartido/ antes de aceptarlos")
+    vs.add_argument("files", nargs="+")
     sc = sub.add_parser("scan", help="evaluar tokens reales de Dexscreener (papel)")
     sc.add_argument("--source", default="dexscreener")
     sc.add_argument("--limit", type=int, default=20)
@@ -269,7 +293,8 @@ def main(argv: list[str] | None = None) -> int:
     {"seed": cmd_seed, "add-trade": cmd_add_trade, "import-trades": cmd_import, "evaluate": cmd_evaluate,
      "paper": cmd_paper, "metrics": cmd_metrics,
      "scan": cmd_scan, "review": cmd_review,
-     "export-memories": cmd_export, "import-memories": cmd_import_shared}[args.cmd](agent, store, args)
+     "export-memories": cmd_export, "import-memories": cmd_import_shared,
+     "validate-shared": cmd_validate_shared}[args.cmd](agent, store, args)
     return 0
 
 

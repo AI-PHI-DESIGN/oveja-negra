@@ -65,18 +65,23 @@ Cada uno empieza con la memoria vacía. Si juntáis los recuerdos, aprendéis to
 
 **Qué se comparte:** solo datos de mercado de cada token observado (dirección, señales, resultado real y fechas) y un alias opcional. **No** se comparten carteras, claves, nombres ni tu configuración.
 
-**Cómo, usando este repositorio** (todos como colaboradores):
+**Cómo, con este repositorio público:**
 
-1. Cada uno exporta sus recuerdos reales a la carpeta `compartido/` con su alias:
+1. Haz un **fork** de https://github.com/AI-PHI-DESIGN/oveja-negra (botón *Fork*, arriba a la derecha).
+2. En tu fork, exporta tus recuerdos con tu alias y apúntate en `compartido/MIEMBROS.md`:
    ```bash
-   python -m memtrader --db data/live/memtrader.db export-memories --out compartido/tu-alias.jsonl --alias tu-alias
+   python -m memtrader --db data/live/memtrader.db export-memories --out compartido/tu-alias.jsonl --alias "tu alias"
+   python -m memtrader --db :memory: validate-shared compartido/tu-alias.jsonl   # debe decir «Todo correcto»
    ```
-2. Hace commit de **ese archivo** y lo sube (o abre un pull request).
-3. Cada uno importa los de todos en su propia memoria:
+3. Haz commit de **solo esos dos archivos**, súbelos a tu fork y abre un **pull request** a `AI-PHI-DESIGN/oveja-negra`. Las siguientes veces, actualiza tu archivo y abre otro pull request (o actualiza el mismo).
+4. Una comprobación automática valida tus datos y pasa los tests. Después, un mantenedor lo revisa y lo aprueba.
+5. Para aprender de los de todos, descarga el repositorio original (es público, no necesitas permisos) e importa:
    ```bash
-   git pull
-   python -m memtrader --db data/live/memtrader.db import-memories compartido/*.jsonl
+   git clone https://github.com/AI-PHI-DESIGN/oveja-negra /tmp/oveja-negra
+   python -m memtrader --db data/live/memtrader.db import-memories /tmp/oveja-negra/compartido/*.jsonl
    ```
+
+**Si mantienes el repositorio:** antes de aprobar un pull request con datos, mira que la comprobación esté en verde, que solo cambie el archivo de esa persona (y su fila en MIEMBROS.md) y que el alias no pise a otro.
 
 **Reglas automáticas al importar:**
 - Un token es un solo recuerdo: si ya lo tienes (porque lo observaste tú o te lo pasó otro), se salta.
@@ -84,7 +89,7 @@ Cada uno empieza con la memoria vacía. Si juntáis los recuerdos, aprendéis to
 - Las líneas con fechas imposibles o cifras raras se descartan y se cuentan.
 - Los recuerdos conservan su fecha real de cierre, así que el backtest sigue sin mirar el futuro.
 
-**Ojo:** si alguien comparte datos falsos, ensucia la memoria de todos. Comparte solo con gente de confianza, y si un archivo da muchos «inválidos», no lo uses. Con Claude Code puedes añadir al **prompt 4**: «después del scan, exporta mis recuerdos a compartido/<mi-alias>.jsonl e importa los de los demás».
+**Ojo:** si alguien comparte datos falsos, ensucia la memoria de todos. Comparte solo con gente de confianza, y si un archivo da muchos «inválidos», no lo uses. Con Claude Code puedes automatizarlo todo con el **prompt 4b**.
 
 ## Alternativa sin Claude: tu ordenador con cron
 

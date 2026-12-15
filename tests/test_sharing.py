@@ -54,3 +54,17 @@ def test_imported_memories_respect_lookahead(tmp_path):
     import_memories(b, f)
     assert b.search(ai_signals(), 5, 0.5, before=T + timedelta(hours=1)) == []   # aún no cerrada
     assert len(b.search(ai_signals(), 5, 0.5, before=T + timedelta(days=2))) == 1
+
+
+def test_validate_shared_cli(tmp_path, capsys):
+    import pytest
+    from memtrader.cli import main
+    a = store()
+    a.add(real("A", "ADDR_A"))
+    good = tmp_path / "oveja-gris.jsonl"
+    export_memories(a, good)
+    assert main(["--db", ":memory:", "validate-shared", str(good)]) == 0
+    bad = tmp_path / "Mala Oveja.jsonl"
+    bad.write_text("{basura\n")
+    with pytest.raises(SystemExit):
+        main(["--db", ":memory:", "validate-shared", str(bad)])

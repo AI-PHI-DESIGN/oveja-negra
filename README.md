@@ -51,7 +51,7 @@ python -m memtrader --db data/live/memtrader.db export-memories --out compartido
 python -m memtrader --db data/live/memtrader.db import-memories compartido/*.jsonl
 ```
 
-Solo comparte datos de mercado, nunca datos personales. Detalles en [docs/GUIA.md](docs/GUIA.md#8-compartir-recuerdos-con-tus-amigos).
+Solo comparte datos de mercado, nunca datos personales. Para aportar: *fork* → tu archivo en `compartido/` → *pull request*. Detalles en [docs/GUIA.md](docs/GUIA.md#8-compartir-recuerdos-con-tus-amigos).
 
 Ejecuta `scan` y `review` cada pocas horas (por ejemplo, con cron o con una tarea programada de Claude Code). **No ejecutes `seed`** en esa base de datos: la memoria debe tener solo datos reales.
 
