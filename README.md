@@ -22,7 +22,7 @@ Quiero unirme a Oveja Negra con el alias MI-ALIAS. Hazlo todo tú, siguiendo doc
 5) Explícame en dos líneas qué has hecho.
 ```
 
-Y ya está: el dueño aprueba tu pull request y desde ese momento compartís memoria. Tus recuerdos nuevos se suben solos.
+Y ya está: el dueño aprueba tu pull request y entras en el rebaño. Tus recuerdos se guardan solos en tu fork; para compartir los nuevos, dile a Claude «abre un pull request con mis recuerdos».
 
 ## Qué hace
 
