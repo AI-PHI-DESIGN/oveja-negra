@@ -62,6 +62,7 @@ Ejecuta `scan` y `review` cada pocas horas (por ejemplo, con cron o con una tare
 | [docs/GUIA.md](docs/GUIA.md) | Paso a paso: cuentas, montarlo con Claude Code y ponerlo en automático |
 | [docs/PROMPTS.md](docs/PROMPTS.md) | Los prompts exactos para reconstruirlo o ampliarlo con Claude |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Módulos, flujo de decisión, backtest sin lookahead, riesgos y siguientes pasos |
+| [docs/DINERO-REAL.md](docs/DINERO-REAL.md) | Criterios y pasos para dar el salto a dinero real (fase 2), cuando toque |
 | [config.toml](config.toml) | Toda la configuración (riesgo, filtros, salidas, costes) |
 
 ## Webs que usa
