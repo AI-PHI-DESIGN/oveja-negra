@@ -1,0 +1,72 @@
+<p align="center"><img src="assets/oveja-negra.svg" width="170" alt="Logo Oveja Negra: una oveja negra sobre fondo ámbar"></p>
+
+<h1 align="center">Oveja Negra</h1>
+<p align="center"><b>Un AI trader de criptomonedas que recuerda antes de comprar.</b><br>Solo paper trading: aprende con datos reales sin arriesgar un euro.</p>
+
+---
+
+> **Aviso.** Esto es un experimento educativo. **No usa dinero real**: no tiene claves privadas, no firma transacciones y no envía nada a ninguna red. La mayoría de quienes operan con memecoins pierden dinero. Nada de esto es asesoramiento financiero.
+
+## Qué hace
+
+Antes de cada compra (en papel), el agente busca en su **memoria vectorial** las operaciones pasadas más parecidas y mira qué pasó con ellas. Compara narrativa, liquidez, holders, volumen, flujo de compras y ventas, y riesgos on-chain.
+
+- **Guarda ganadoras y perdedoras**, con las señales de *antes* de entrar y el resultado real *después*. Así evita el sesgo de supervivencia.
+- **Score = media del resultado de los vecinos, ponderada por similitud**, con los resultados recortados a [−100%, +200%] para que un x100 no domine.
+- **Sin recuerdos parecidos, no opera.**
+- **Reglas de riesgo en código**: 2% por operación, kill-switch con −5% en el día, límites de posiciones y de operaciones diarias.
+- **Filtros contra trampas**: liquidez sin bloquear, mint/freeze authority, insiders, caídas bruscas y presión vendedora.
+- **Salidas con reglas**: stop-loss −30%, take-profit +100%, máximo 24 h.
+- **Aprende solo** con el *modo observación*: anota todos los tokens que ve y, horas después, guarda lo que pasó con ellos.
+
+```
+Dexscreener → RugCheck → Memoria → Decisión → Riesgo → Papel → Registro ─┐
+     ▲                                                                   │
+     └──────────────────── nuevo recuerdo ◄──────────────────────────────┘
+```
+
+## Empezar en 2 minutos (sin cuentas ni claves)
+
+Requisito: Python 3.11 o superior. No hay dependencias externas.
+
+```bash
+git clone <url-de-este-repositorio> oveja-negra
+cd oveja-negra
+python -m memtrader demo        # demo offline con datos de ejemplo
+python -m pip install pytest && python -m pytest -q   # tests
+```
+
+## Con datos reales (en papel)
+
+```bash
+python -m memtrader --db data/live/memtrader.db scan     # evalúa los últimos tokens de Solana
+python -m memtrader --db data/live/memtrader.db review   # aplica stop-loss/take-profit/tiempo con el precio real
+python -m memtrader --db data/live/memtrader.db metrics  # resultados
+```
+
+Ejecuta `scan` y `review` cada pocas horas (por ejemplo, con cron o con una tarea programada de Claude Code). **No ejecutes `seed`** en esa base de datos: la memoria debe tener solo datos reales.
+
+## Documentación
+
+| Documento | Qué tiene |
+|---|---|
+| [docs/GUIA.md](docs/GUIA.md) | Paso a paso: cuentas, montarlo con Claude Code y ponerlo en automático |
+| [docs/PROMPTS.md](docs/PROMPTS.md) | Los prompts exactos para reconstruirlo o ampliarlo con Claude |
+| [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Módulos, flujo de decisión, backtest sin lookahead, riesgos y siguientes pasos |
+| [config.toml](config.toml) | Toda la configuración (riesgo, filtros, salidas, costes) |
+
+## Webs que usa
+
+| Servicio | Para qué | ¿Cuenta? |
+|---|---|---|
+| [Dexscreener](https://dexscreener.com) | precio, liquidez, volumen, flujo de órdenes | no |
+| [RugCheck](https://rugcheck.xyz) | holders, insiders, liquidez bloqueada, authorities | no |
+| [Birdeye](https://bds.birdeye.so) | holders (alternativa) | opcional, gratis |
+| [X API](https://developer.x.com) | menciones y sentimiento | opcional, de pago |
+| [Anthropic API](https://console.anthropic.com) | redactar el razonamiento (no decide) | opcional |
+
+Las claves opcionales van en variables de entorno (ver `.env.example`), **nunca en el código**.
+
+## Créditos
+
+Proyecto **Oveja Negra**, de Alvaro Vila Gil. Construido con [Claude Code](https://claude.com/claude-code). Licencia MIT (ver [LICENSE](LICENSE)).
