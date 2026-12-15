@@ -7,6 +7,23 @@
 
 > **Aviso.** Esto es un experimento educativo. **No usa dinero real**: no tiene claves privadas, no firma transacciones y no envía nada a ninguna red. La mayoría de quienes operan con memecoins pierden dinero. Nada de esto es asesoramiento financiero.
 
+## 🐑 Únete en 1 paso
+
+1. Pulsa **Fork** arriba a la derecha y luego **Create fork**.
+2. Abre https://claude.ai/code, elige tu fork y pega **este único mensaje** (cambia `MI-ALIAS` por el tuyo, en minúsculas y con guiones):
+
+```
+Quiero unirme a Oveja Negra con el alias MI-ALIAS. Hazlo todo tú, siguiendo docs/GUIA.md y docs/PROMPTS.md:
+1) Comprueba que los tests pasan.
+2) Crea compartido/MI-ALIAS.jsonl vacío y añade mi fila en compartido/MIEMBROS.md.
+3) Abre un pull request a AI-PHI-DESIGN/oveja-negra con solo esos dos archivos.
+4) Programa una tarea cada 4 horas que haga review y scan en papel, exporte mis recuerdos a compartido/MI-ALIAS.jsonl,
+   importe los de compartido/*.jsonl y guarde la base de datos en mi fork. Nunca dinero real ni claves privadas.
+5) Explícame en dos líneas qué has hecho.
+```
+
+Y ya está: el dueño aprueba tu pull request y desde ese momento compartís memoria. Tus recuerdos nuevos se suben solos.
+
 ## Qué hace
 
 Antes de cada compra (en papel), el agente busca en su **memoria vectorial** las operaciones pasadas más parecidas y mira qué pasó con ellas. Compara narrativa, liquidez, holders, volumen, flujo de compras y ventas, y riesgos on-chain.
