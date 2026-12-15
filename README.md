@@ -44,6 +44,15 @@ python -m memtrader --db data/live/memtrader.db review   # aplica stop-loss/take
 python -m memtrader --db data/live/memtrader.db metrics  # resultados
 ```
 
+### Aprender juntos
+
+```bash
+python -m memtrader --db data/live/memtrader.db export-memories --out compartido/tu-alias.jsonl --alias tu-alias
+python -m memtrader --db data/live/memtrader.db import-memories compartido/*.jsonl
+```
+
+Solo comparte datos de mercado, nunca datos personales. Detalles en [docs/GUIA.md](docs/GUIA.md#8-compartir-recuerdos-con-tus-amigos).
+
 Ejecuta `scan` y `review` cada pocas horas (por ejemplo, con cron o con una tarea programada de Claude Code). **No ejecutes `seed`** en esa base de datos: la memoria debe tener solo datos reales.
 
 ## Documentación

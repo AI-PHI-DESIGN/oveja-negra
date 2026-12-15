@@ -59,6 +59,33 @@ Puedes ver, pausar o borrar la tarea en https://claude.ai/code/routines.
 - **Después de 1 o 2 semanas** (cientos de recuerdos reales): pide el **prompt 5** para analizar qué filtros separan a ganadores de perdedores y ajustar `config.toml` con datos.
 - **Nunca** pases a dinero real sin meses de paper trading con métricas honestas. Esta versión ni siquiera lo permite: `make_executor("live")` da error.
 
+## 8. Compartir recuerdos con tus amigos
+
+Cada uno empieza con la memoria vacía. Si juntáis los recuerdos, aprendéis todos más rápido: con 5 personas, en una semana tenéis lo que una sola tardaría cinco.
+
+**Qué se comparte:** solo datos de mercado de cada token observado (dirección, señales, resultado real y fechas) y un alias opcional. **No** se comparten carteras, claves, nombres ni tu configuración.
+
+**Cómo, usando este repositorio** (todos como colaboradores):
+
+1. Cada uno exporta sus recuerdos reales a la carpeta `compartido/` con su alias:
+   ```bash
+   python -m memtrader --db data/live/memtrader.db export-memories --out compartido/tu-alias.jsonl --alias tu-alias
+   ```
+2. Hace commit de **ese archivo** y lo sube (o abre un pull request).
+3. Cada uno importa los de todos en su propia memoria:
+   ```bash
+   git pull
+   python -m memtrader --db data/live/memtrader.db import-memories compartido/*.jsonl
+   ```
+
+**Reglas automáticas al importar:**
+- Un token es un solo recuerdo: si ya lo tienes (porque lo observaste tú o te lo pasó otro), se salta.
+- Nunca entran datos sintéticos de la demo.
+- Las líneas con fechas imposibles o cifras raras se descartan y se cuentan.
+- Los recuerdos conservan su fecha real de cierre, así que el backtest sigue sin mirar el futuro.
+
+**Ojo:** si alguien comparte datos falsos, ensucia la memoria de todos. Comparte solo con gente de confianza, y si un archivo da muchos «inválidos», no lo uses. Con Claude Code puedes añadir al **prompt 4**: «después del scan, exporta mis recuerdos a compartido/<mi-alias>.jsonl e importa los de los demás».
+
 ## Alternativa sin Claude: tu ordenador con cron
 
 ```bash
